@@ -7,6 +7,9 @@ require('dotenv').config({ path: path.join(__dirname, '.env'), quiet: true });
 
 const PORT = process.env.PORT || 3002;
 
+// Addresses that may call this service (comma separated), '*' = anybody
+const CLIENT_URL = process.env.CLIENT_URL || '*';
+
 // Address of the MongoDB database
 const MONGO_URL =
   process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/festo-parbaj';

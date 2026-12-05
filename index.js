@@ -2,14 +2,14 @@ const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
 
-const { PORT, MONGO_URL } = require('./config');
+const { PORT, MONGO_URL, CLIENT_URL } = require('./config');
 const authRoutes = require('./routes/auth');
 const matchRoutes = require('./routes/matches');
 const statsRoutes = require('./routes/stats');
 
 // Server setup
 const app = express();
-app.use(cors());
+app.use(cors({ origin: CLIENT_URL === '*' ? '*' : CLIENT_URL.split(',') }));
 app.use(express.json()); // reads JSON request bodies into req.body
 
 app.get('/', (req, res) => {
