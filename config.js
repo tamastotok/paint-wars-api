@@ -34,6 +34,7 @@ const RECENT_MATCHES = 5;
 
 module.exports = {
   PORT,
+  CLIENT_URL,
   MONGO_URL,
   JWT_SECRET,
   SERVICE_KEY,
